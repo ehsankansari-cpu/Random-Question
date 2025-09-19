@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Question Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .question-card {
+            transition: all 0.3s ease;
+        }
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 to-purple-50 min-h-screen">
+    <div class="container mx-auto px-4 py-12">
+        <!-- Header -->
+        <header class="text-center mb-16" data-aos="fade-down">
+            <div class="floating inline-block mb-6">
+                <i data-feather="help-circle" class="w-16 h-16 text-indigo-500"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Random Question Generator</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Get inspired with thought-provoking questions for conversations, self-reflection, or creative thinking.</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Question Display -->
+            <div class="max-w-3xl mx-auto mb-12">
+                <div class="question-card bg-white rounded-xl shadow-lg p-8 text-center" data-aos="zoom-in">
+                    <div class="flex justify-center mb-6">
+                        <i data-feather="message-square" class="w-10 h-10 text-indigo-400"></i>
+                    </div>
+                    <h2 id="question-text" class="text-2xl md:text-3xl font-medium text-gray-800 mb-6">Click the button below to generate a random question!</h2>
+                    <button id="generate-btn" class="bg-indigo-500 hover:bg-indigo-600 text-white font-medium py-3 px-8 rounded-lg transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-opacity-50">
+                        Generate Question
+                    </button>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto" data-aos="fade-up">
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                            <i data-feather="users" class="w-5 h-5 text-indigo-500"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Conversation Starters</h3>
+                    </div>
+                    <p class="text-gray-600">Perfect for breaking the ice in social gatherings or deepening connections with friends.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-100 p-3 rounded-full mr-4">
+                            <i data-feather="eye" class="w-5 h-5 text-purple-500"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Self-Reflection</h3>
+                    </div>
+                    <p class="text-gray-600">Questions to help you understand yourself better and grow personally.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i data-feather="zap" class="w-5 h-5 text-blue-500"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Creative Thinking</h3>
+                    </div>
+                    <p class="text-gray-600">Stimulate your imagination with unconventional questions that challenge your perspective.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-20 text-center text-gray-500">
+            <p>Made by smEK with <i data-feather="heart" class="w-4 h-4 inline text-red-400"></i> for curious minds</p>
+        </footer>
+    </div>
+
+    <script>
+        AOS.init();
+        feather.replace();
+
+        const questions = [
+            "If you could have dinner with any historical figure, who would it be and why?",
+            "What's something you believed as a child that you now know isn't true?",
+            "If you could instantly master any skill, what would it be?",
+            "What's the most unexpected lesson life has taught you?",
+            "If your life was a movie, what would the title be?",
+            "What's something you've changed your mind about in the last five years?",
+            "If you could live in any fictional universe, which would you choose?",
+            "What's a piece of advice you wish you could give your younger self?",
+            "What does 'success' mean to you personally?",
+            "If you had to describe yourself using only three words, what would they be?",
+            "What's something you think is worth spending more money on for better quality?",
+            "If you could solve one world problem, which would you choose?",
+            "What's a book that changed your perspective on something?",
+            "What's something you're secretly proud of but don't often talk about?",
+            "If you could witness any event from the past, present, or future, what would it be?"
+        ];
+
+        document.getElementById('generate-btn').addEventListener('click', function() {
+            const randomIndex = Math.floor(Math.random() * questions.length);
+            const questionElement = document.getElementById('question-text');
+            
+            // Animation effect
+            questionElement.style.opacity = '0';
+            setTimeout(() => {
+                questionElement.textContent = questions[randomIndex];
+                questionElement.style.opacity = '1';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
